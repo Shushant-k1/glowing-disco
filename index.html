@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OrientMe — Rotate to Switch</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="color-scheme" content="dark light">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="left">
+      <span class="logo">🧭</span>
+      <h1>OrientMe</h1>
+    </div>
+    <div class="right">
+      <button id="lockToggle" aria-pressed="false" title="Lock current tool">🔓</button>
+      <button id="helpBtn" title="Help">❓</button>
+    </div>
+  </header>
+
+  <section id="statusBar" class="status">
+    <span id="orientationLabel">Detecting orientation…</span>
+    <span id="locationLabel" class="hide"></span>
+  </section>
+
+  <main id="views">
+    <!-- Portrait Primary: Alarm Clock -->
+    <section id="alarm-view" class="view" aria-labelledby="alarm-title">
+      <h2 id="alarm-title">Alarm Clock</h2>
+      <div class="clock face">
+        <div id="alarm-now" class="mono big"></div>
+      </div>
+      <div class="card">
+        <label for="alarmTime">Set alarm time</label>
+        <input id="alarmTime" type="time" inputmode="numeric" required>
+        <div class="controls">
+          <button id="setAlarmBtn" class="primary">Set Alarm</button>
+          <button id="cancelAlarmBtn" class="danger outline">Cancel Alarm</button>
+        </div>
+        <div id="alarmInfo" class="hint">No alarm set</div>
+      </div>
+    </section>
+
+    <!-- Landscape Secondary: Stopwatch -->
+    <section id="stopwatch-view" class="view" aria-labelledby="stopwatch-title">
+      <h2 id="stopwatch-title">Stopwatch</h2>
+      <div class="face">
+        <div id="swDisplay" class="mono giant">00:00.00</div>
+      </div>
+      <div class="controls">
+        <button id="swStartPauseBtn" class="primary">Start</button>
+        <button id="swLapBtn" class="secondary">Lap</button>
+        <button id="swResetBtn" class="danger outline">Reset</button>
+      </div>
+      <ul id="swLaps" class="list"></ul>
+    </section>
+
+    <!-- Portrait Secondary: Timer -->
+    <section id="timer-view" class="view" aria-labelledby="timer-title">
+      <h2 id="timer-title">Timer</h2>
+      <div class="face">
+        <div id="timerDisplay" class="mono giant">00:00</div>
+      </div>
+      <div class="card">
+        <div class="row inputs">
+          <label>
+            Minutes
+            <input id="timerMin" type="number" min="0" max="999" inputmode="numeric" value="0">
+          </label>
+          <label>
+            Seconds
+            <input id="timerSec" type="number" min="0" max="59" inputmode="numeric" value="30">
+          </label>
+        </div>
+        <div class="chips">
+          <button class="chip" data-min="1">1m</button>
+          <button class="chip" data-min="3">3m</button>
+          <button class="chip" data-min="5">5m</button>
+          <button class="chip" data-sec="30">30s</button>
+        </div>
+        <div class="controls">
+          <button id="timerStartPauseBtn" class="primary">Start</button>
+          <button id="timerResetBtn" class="danger outline">Reset</button>
+        </div>
+        <div id="timerInfo" class="hint"></div>
+      </div>
+    </section>
+
+    <!-- Landscape Primary: Weather of the Day -->
+    <section id="weather-view" class="view" aria-labelledby="weather-title">
+      <h2 id="weather-title">Weather of the Day</h2>
+      <div class="card">
+        <div id="weatherSummary" class="weather-summary">
+          <div class="icon" id="weatherIcon" aria-hidden="true">⛅</div>
+          <div class="meta">
+            <div id="weatherLocation" class="title">Getting location…</div>
+            <div id="weatherDesc" class="desc">—</div>
+            <div id="weatherTemps" class="temps">—</div>
+            <div id="weatherPrecip" class="precip">—</div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="refreshWeatherBtn" class="secondary">Refresh</button>
+          <button id="setCityBtn" class="outline">Set City</button>
+        </div>
+        <div id="geoHint" class="hint">Allow location access for local weather, or set city.</div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="cityDialog">
+    <form method="dialog" class="dialog-form">
+      <h3>Set City</h3>
+      <label for="cityInput">City name</label>
+      <input id="cityInput" type="text" placeholder="e.g., Mumbai" required>
+      <div class="controls">
+        <button value="cancel" class="outline">Cancel</button>
+        <button id="saveCityBtn" value="default" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="helpDialog">
+    <form method="dialog" class="dialog-form">
+      <h3>How to use</h3>
+      <ul class="help-list">
+        <li>Portrait Upright → Alarm Clock</li>
+        <li>Portrait Upside Down → Timer</li>
+        <li>Landscape Right-Side Up → Weather of the Day</li>
+        <li>Landscape Left-Side Up → Stopwatch</li>
+      </ul>
+      <p>Rotate your phone to switch tools. Use the lock 🔓 button to temporarily prevent switching.</p>
+      <p>Tip: Allow location to see weather for your area. Sound requires a tap first on iOS.</p>
+      <div class="controls">
+        <button class="primary" value="default">Got it</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
